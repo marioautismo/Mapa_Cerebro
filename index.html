@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El mapa de tu cerebro autista · Singular Club</title>
+<meta name="description" content="Autoevaluación orientativa de 7 rasgos autistas. 21 afirmaciones, 2 minutos, un mapa visual con la forma que tienen en ti. No es un test clínico ni diagnóstico.">
+
+<!-- Previsualización al compartir el enlace (WhatsApp, Telegram, redes) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mapacerebroautista.vercel.app/">
+<meta property="og:title" content="El mapa de tu cerebro autista">
+<meta property="og:description" content="21 afirmaciones, 2 minutos. Un mapa de 7 rasgos autistas con la forma que tienen en ti.">
+<meta property="og:image" content="https://mapacerebroautista.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Singular Club">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El mapa de tu cerebro autista">
+<meta name="twitter:description" content="21 afirmaciones, 2 minutos. Un mapa de 7 rasgos autistas con la forma que tienen en ti.">
+<meta name="twitter:image" content="https://mapacerebroautista.vercel.app/og.png">
+<meta name="theme-color" content="#171511">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171511'/%3E%3Cpolygon points='16,5 25,11 22,23 10,23 7,11' fill='none' stroke='%23DDA73E' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SISTEMA DE DISEÑO · SINGULAR CLUB
+   Carbón / crema / ocre / terracota · cuatro tipografías
+   ============================================================ */
+:root{
+  --carbon:      #171511;
+  --carbon-2:    #1F1C17;
+  --carbon-3:    #2A251E;
+  --crema:       #F2EFE6;
+  --crema-dim:   rgba(242,239,230,.66);
+  --crema-faint: rgba(242,239,230,.40);
+  --ocre:        #DDA73E;
+  --ocre-suave:  rgba(221,167,62,.12);
+  --terracota:   #B5532A;
+  --terracota-suave: rgba(181,83,42,.16);
+  --linea:       rgba(242,239,230,.13);
+  --radio:       14px;
+
+  --display: "Fraunces", Georgia, serif;
+  --texto:   "Hanken Grotesk", system-ui, sans-serif;
+  --dato:    "IBM Plex Mono", ui-monospace, monospace;
+  --util:    "Archivo", system-ui, sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  background:var(--carbon);
+  color:var(--crema);
+  font-family:var(--texto);
+  font-size:17px;
+  line-height:1.55;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Fondo: dos halos muy suaves y una capa de grano fino.
+   Los dos van fijos y no capturan el puntero. */
+body::before,
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+body::before{
+  background:
+    radial-gradient(115% 62% at 50% -12%, rgba(221,167,62,.075), transparent 62%),
+    radial-gradient(95% 55% at 50% 112%, rgba(181,83,42,.055), transparent 62%);
+}
+body::after{
+  opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+
+/* El envoltorio es el ÚNICO que define margen lateral.
+   Ninguna sección de dentro debe declarar el atajo padding,
+   solo padding-top o padding-bottom, o se come este margen. */
+.envoltorio{
+  position:relative;
+  z-index:1;
+  max-width:600px;
+  margin:0 auto;
+  padding:28px 22px 64px;
+}
+
+/* ── Tipografía ─────────────────────────────────────────── */
+h1,h2,h3{ font-family:var(--display); font-weight:600; letter-spacing:-.012em; }
+h1{ font-size:clamp(2.1rem, 8vw, 3rem); line-height:1.08; }
+h2{ font-size:clamp(1.45rem, 5.6vw, 1.95rem); line-height:1.16; }
+h3{ font-size:1.16rem; line-height:1.25; }
+
+.cejilla{
+  display:block;
+  font-family:var(--util);
+  font-size:.72rem; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ocre);
+}
+.atenuado{ color:var(--crema-dim); }
+em.acento{ color:var(--ocre); font-style:italic; font-weight:500; }
+
+/* ── Pantallas ──────────────────────────────────────────── */
+.pantalla{ display:none; }
+.pantalla.activa{ display:block; animation:aparece .45s ease both; }
+@keyframes aparece{
+  from{ opacity:0; transform:translateY(14px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+@keyframes desvanece{ to{ opacity:0; transform:translateY(-8px); } }
+
+/* ── Botones ────────────────────────────────────────────── */
+.boton{
+  appearance:none; border:none; cursor:pointer;
+  font-family:var(--util); font-weight:600; font-size:1rem;
+  border-radius:999px;
+  padding:16px 30px;
+  transition:transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.boton:active{ transform:scale(.98); }
+.boton:focus-visible{ outline:2px solid var(--ocre); outline-offset:3px; }
+
+.boton-principal{
+  background:linear-gradient(180deg, #C15C31, var(--terracota));
+  color:#FFF6EE;
+  box-shadow:inset 0 1px 0 rgba(255,236,220,.22), 0 10px 22px -14px rgba(181,83,42,.9);
+}
+.boton-principal:hover{ background:linear-gradient(180deg, #CE663A, #C15C31); }
+
+.boton-secundario{
+  background:transparent;
+  border:1px solid var(--linea);
+  color:var(--crema-dim);
+  font-size:.92rem;
+  padding:12px 24px;
+}
+.boton-secundario:hover:not(:disabled){ border-color:var(--crema-dim); color:var(--crema); }
+.boton-secundario:disabled{ opacity:.35; cursor:not-allowed; }
+
+/* ── 1 · Intro ──────────────────────────────────────────── */
+.intro{ padding-top:7vh; position:relative; }
+
+/* Filigrana: el propio heptágono del mapa, muy tenue, detrás del titular */
+.filigrana{
+  position:absolute;
+  top:-40px; right:-90px;
+  width:330px; height:330px;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.5;
+}
+.filigrana svg{ width:100%; height:100%; display:block; }
+@media (max-width:520px){
+  .filigrana{ width:250px; height:250px; top:-24px; right:-70px; }
+}
+.intro .cejilla{ margin-bottom:18px; }
+.intro h1{ margin-bottom:18px; }
+.intro p.explica{ color:var(--crema-dim); margin-bottom:12px; max-width:46ch; }
+
+.aviso{
+  display:flex; gap:11px; align-items:flex-start;
+  border:1px solid var(--linea);
+  border-left:3px solid var(--ocre);
+  background:var(--carbon-2);
+  border-radius:10px;
+  padding:13px 15px;
+  margin:22px 0 26px;
+  font-size:.88rem;
+  color:var(--crema-dim);
+}
+.aviso .marca{ color:var(--ocre); }
+.aviso strong{ color:var(--crema); font-weight:600; }
+
+.intro .meta{
+  margin-top:16px;
+  font-family:var(--dato);
+  font-size:.78rem;
+  color:var(--crema-faint);
+  line-height:1.6;
+}
+
+.retomar{
+  border:1px dashed rgba(221,167,62,.4);
+  background:var(--ocre-suave);
+  border-radius:12px;
+  padding:15px 16px;
+  margin-bottom:24px;
+  display:none;
+}
+.retomar.visible{ display:block; }
+.retomar p{ font-size:.92rem; color:var(--crema-dim); margin-bottom:12px; }
+.retomar .fila{ display:flex; gap:10px; flex-wrap:wrap; }
+
+/* ── 2 · Preguntas ──────────────────────────────────────── */
+.cabecera-progreso{ margin-bottom:26px; }
+
+.mini-mapa{
+  display:flex; justify-content:center;
+  margin-bottom:18px;
+}
+.mini-mapa svg{ width:128px; height:128px; display:block; }
+
+.fila-progreso{
+  display:flex; justify-content:space-between; align-items:baseline;
+  margin-bottom:9px;
+}
+.fila-progreso .eje-actual{
+  font-family:var(--util);
+  font-size:.72rem; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ocre);
+}
+.fila-progreso .contador{
+  font-family:var(--dato); font-size:.8rem; font-weight:500;
+  color:var(--crema-dim);
+}
+
+.barra-pista{
+  height:5px; border-radius:999px;
+  background:var(--carbon-3);
+  overflow:hidden;
+}
+.barra-relleno{
+  height:100%; width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--terracota), var(--ocre));
+  transition:width .35s ease;
+}
+
+.tarjeta-pregunta{ animation:aparece .3s ease both; }
+.tarjeta-pregunta.saliendo{ animation:desvanece .16s ease both; }
+.tarjeta-pregunta h2{
+  font-weight:500;
+  margin-bottom:26px;
+  min-height:3.2em;
+}
+
+.opciones{ display:flex; flex-direction:column; gap:10px; }
+.opcion{
+  appearance:none; cursor:pointer;
+  display:flex; align-items:center; gap:14px;
+  width:100%; text-align:left;
+  background:var(--carbon-2);
+  border:1px solid var(--linea);
+  border-radius:12px;
+  padding:14px 16px;
+  color:var(--crema);
+  font-family:var(--texto); font-size:.98rem; font-weight:500;
+  transition:border-color .15s ease, background .15s ease;
+}
+.opcion:hover{ border-color:rgba(181,83,42,.55); }
+.opcion:focus-visible{ outline:2px solid var(--ocre); outline-offset:2px; }
+.opcion .num{
+  flex:0 0 auto;
+  width:30px; height:30px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  border:1px solid var(--linea);
+  font-family:var(--dato); font-size:.82rem; font-weight:600;
+  color:var(--crema-dim);
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.opcion.elegida{ background:var(--terracota-suave); border-color:var(--terracota); box-shadow:inset 0 0 0 1px rgba(181,83,42,.35); }
+.opcion.elegida .num{ background:var(--terracota); border-color:var(--terracota); color:#FFF6EE; }
+
+.pie-pregunta{
+  margin-top:24px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  flex-wrap:wrap;
+}
+.interruptor{
+  appearance:none; cursor:pointer;
+  background:transparent;
+  border:1px solid var(--linea);
+  border-radius:999px;
+  padding:9px 15px;
+  color:var(--crema-faint);
+  font-family:var(--util); font-size:.76rem; font-weight:600;
+  letter-spacing:.04em;
+  display:flex; align-items:center; gap:8px;
+  transition:border-color .15s ease, color .15s ease;
+}
+.interruptor:focus-visible{ outline:2px solid var(--ocre); outline-offset:2px; }
+.interruptor .luz{
+  width:8px; height:8px; border-radius:50%;
+  background:var(--crema-faint);
+  transition:background .15s ease;
+}
+.interruptor[aria-pressed="true"]{ color:var(--ocre); border-color:rgba(221,167,62,.4); }
+.interruptor[aria-pressed="true"] .luz{ background:var(--ocre); }
+
+.pista-teclado{
+  font-family:var(--dato);
+  font-size:.72rem;
+  color:var(--crema-faint);
+  margin-top:16px;
+}
+@media (hover: none){ .pista-teclado{ display:none; } }
+
+/* ── 3 · Resultado ──────────────────────────────────────── */
+.banda-compartido{
+  border:1px solid rgba(221,167,62,.35);
+  background:var(--ocre-suave);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:22px;
+  display:none;
+}
+.banda-compartido.visible{ display:block; }
+.banda-compartido p{ font-size:.92rem; color:var(--crema-dim); margin-bottom:12px; }
+
+.resultado .cejilla{ margin-bottom:12px; }
+.resultado h2{ margin-bottom:10px; }
+.resultado .picos{ color:var(--crema-dim); margin-bottom:4px; }
+.resultado .picos strong{ color:var(--ocre); font-weight:700; }
+
+.marco-radar{
+  margin:20px 0 8px;
+  background:radial-gradient(120% 80% at 50% 42%, rgba(221,167,62,.05), transparent 62%), var(--carbon-2);
+  border:1px solid var(--linea);
+  border-radius:var(--radio);
+  padding-top:18px;
+  padding-bottom:6px;
+}
+.marco-radar svg{ display:block; width:100%; height:auto; }
+.firma-radar{
+  text-align:center;
+  font-family:var(--util);
+  font-size:.7rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--crema-faint);
+  padding-top:4px; padding-bottom:12px;
+}
+
+.acciones-mapa{ display:flex; gap:10px; margin:16px 0; flex-wrap:wrap; }
+.boton-accion{
+  flex:1 1 140px;
+  appearance:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  font-family:var(--util); font-weight:600; font-size:.95rem;
+  color:var(--crema);
+  background:var(--carbon-2);
+  border:1px solid var(--linea);
+  border-radius:999px;
+  padding:14px 16px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.boton-accion:hover{ border-color:var(--terracota); background:var(--carbon-3); }
+.boton-accion:focus-visible{ outline:2px solid var(--ocre); outline-offset:3px; }
+.boton-accion svg{ flex:0 0 auto; color:var(--terracota); }
+.boton-accion.ocupado{ opacity:.55; pointer-events:none; }
+
+.recado{
+  font-family:var(--dato);
+  font-size:.78rem;
+  color:var(--ocre);
+  min-height:1.4em;
+  margin-bottom:14px;
+}
+
+/* Aviso de respuestas planas o contradictorias */
+.aviso-coherencia{
+  border:1px solid var(--linea);
+  border-left:3px solid var(--terracota);
+  background:var(--carbon-2);
+  border-radius:10px;
+  padding:14px 15px;
+  margin-bottom:22px;
+  font-size:.89rem;
+  color:var(--crema-dim);
+  display:none;
+}
+.aviso-coherencia.visible{ display:block; }
+.aviso-coherencia strong{ color:var(--crema); font-weight:600; }
+
+/* Lectura del par de picos */
+.tarjeta-par{
+  border:1px solid rgba(221,167,62,.28);
+  background:linear-gradient(180deg, rgba(221,167,62,.07), rgba(221,167,62,.02));
+  border-radius:var(--radio);
+  padding:22px 20px;
+  margin-bottom:26px;
+}
+.tarjeta-par .cejilla{ margin-bottom:10px; }
+.tarjeta-par h3{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:1.4rem;
+  color:var(--ocre);
+  margin-bottom:10px;
+}
+.tarjeta-par p{ color:var(--crema-dim); font-size:.96rem; }
+
+.legal-mini{
+  font-size:.74rem; line-height:1.55;
+  color:var(--crema-faint);
+  margin-bottom:36px;
+}
+.legal-mini strong{ color:var(--crema-dim); font-weight:600; }
+
+/* Separador con rombo, el mismo signo que marca el aviso */
+.separador{
+  display:flex; align-items:center; gap:16px;
+  margin:34px 0 30px;
+  color:var(--ocre);
+  font-size:.62rem;
+  letter-spacing:.3em;
+}
+.separador::before,
+.separador::after{ content:""; flex:1; height:1px; background:var(--linea); }
+
+/* Lectura por ejes */
+.bloque{ padding-top:2px; }
+.bloque .cejilla{ margin-bottom:12px; }
+.bloque h2{ margin-bottom:10px; }
+.bloque .sub{ color:var(--crema-dim); margin-bottom:26px; max-width:48ch; font-size:.96rem; }
+
+.tarjeta-eje{
+  border:1px solid var(--linea);
+  transition:border-color .2s ease;
+  border-radius:var(--radio);
+  background:var(--carbon-2);
+  padding:22px 20px;
+  margin-bottom:14px;
+}
+.cabeza-eje{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  margin-bottom:10px;
+}
+.cabeza-eje h3{ flex:1; }
+.tarjeta-eje.destacada{
+  border-color:rgba(221,167,62,.3);
+  background:linear-gradient(180deg, rgba(221,167,62,.045), transparent 58%), var(--carbon-2);
+}
+.cabeza-eje .puntaje{
+  font-family:var(--dato); font-weight:600; font-size:1.5rem;
+  color:var(--crema-dim);
+  line-height:1;
+}
+.cabeza-eje .puntaje.alta { color:var(--ocre); }
+.cabeza-eje .puntaje.media{ color:var(--crema); }
+.chip-banda{
+  display:inline-block;
+  font-family:var(--util);
+  font-size:.66rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  border-radius:999px;
+  padding:4px 11px;
+  margin-bottom:12px;
+}
+.chip-banda.alta { background:var(--terracota-suave); color:#DC7A4C; border:1px solid rgba(181,83,42,.45); }
+.chip-banda.media{ background:var(--ocre-suave);      color:var(--ocre);  border:1px solid rgba(221,167,62,.35); }
+.chip-banda.baja { background:rgba(242,239,230,.05);   color:var(--crema-dim); border:1px solid var(--linea); }
+
+.mini-barra{
+  height:4px; border-radius:999px;
+  background:var(--carbon-3);
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.mini-barra span{
+  display:block; height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--terracota), var(--ocre));
+}
+.tarjeta-eje .lectura{ color:var(--crema-dim); font-size:.95rem; margin-bottom:14px; }
+.primer-paso{
+  border-left:3px solid var(--ocre);
+  background:rgba(221,167,62,.06);
+  border-radius:0 10px 10px 0;
+  padding:11px 14px;
+  font-size:.91rem;
+}
+.primer-paso strong{
+  font-family:var(--util);
+  color:var(--ocre); font-weight:700;
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  display:block; margin-bottom:4px;
+}
+
+/* Pie */
+.pie{
+  margin-top:40px;
+  padding-top:22px;
+  border-top:1px solid var(--linea);
+  font-size:.78rem;
+  color:var(--crema-faint);
+  line-height:1.65;
+}
+.pie .eslogan{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:.95rem;
+  color:var(--crema-dim);
+  margin-bottom:10px;
+}
+
+.sin-js{
+  border:1px solid var(--linea);
+  border-left:3px solid var(--terracota);
+  background:var(--carbon-2);
+  border-radius:10px;
+  padding:16px;
+  margin-top:22px;
+  color:var(--crema-dim);
+  font-size:.92rem;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+<main class="envoltorio">
+
+  <!-- ══════════ 1 · INTRO ══════════ -->
+  <section class="pantalla intro activa" id="pantalla-intro" aria-label="Introducción">
+    <div class="filigrana" aria-hidden="true">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#DDA73E" stroke-width="1" opacity=".22">
+          <polygon points="200.0,134.0 251.6,158.8 264.3,214.7 228.6,259.5 171.4,259.5 135.7,214.7 148.4,158.8"/>
+          <polygon points="200.0,78.0 295.4,123.9 318.9,227.1 252.9,309.9 147.1,309.9 81.1,227.1 104.6,123.9"/>
+          <polygon points="200.0,22.0 339.2,89.0 373.5,239.6 277.2,360.4 122.8,360.4 26.5,239.6 60.8,89.0"/>
+        </g>
+        <g stroke="#DDA73E" stroke-width="1" opacity=".13"><line x1="200" y1="200" x2="200.0" y2="22.0"/><line x1="200" y1="200" x2="339.2" y2="89.0"/><line x1="200" y1="200" x2="373.5" y2="239.6"/><line x1="200" y1="200" x2="277.2" y2="360.4"/><line x1="200" y1="200" x2="122.8" y2="360.4"/><line x1="200" y1="200" x2="26.5" y2="239.6"/><line x1="200" y1="200" x2="60.8" y2="89.0"/></g>
+      </svg>
+    </div>
+    <span class="cejilla">Autoevaluación · 7 rasgos</span>
+    <h1>El mapa de tu <em class="acento">cerebro autista</em></h1>
+    <p class="explica">21 afirmaciones, unos 2 minutos. Sale un mapa con la forma que tienen en ti siete rasgos autistas.</p>
+    <p class="explica">No hace falta que tengas un diagnóstico para hacerlo. Aquí se miden rasgos, no etiquetas.</p>
+
+    <div class="retomar" id="retomar" role="status">
+      <p id="texto-retomar">Tienes un mapa a medias de esta misma sesión.</p>
+      <div class="fila">
+        <button class="boton boton-secundario" id="boton-continuar">Continuar donde lo dejaste</button>
+        <button class="boton boton-secundario" id="boton-reiniciar">Empezar de cero</button>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <span class="marca" aria-hidden="true">◆</span>
+      <span><strong>Orientativo y educativo.</strong> No es un test clínico ni un diagnóstico. Ningún resultado es bueno ni malo, solo indica con cuánta fuerza aparece cada rasgo en ti.</span>
+    </div>
+
+    <button class="boton boton-principal" id="boton-empezar">Empezar el mapa →</button>
+    <p class="meta">Sin registro y sin correo.<br>Tus respuestas se quedan en este dispositivo y no se envían a ningún sitio.</p>
+
+    <noscript>
+      <div class="sin-js">Este mapa necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</div>
+    </noscript>
+  </section>
+
+  <!-- ══════════ 2 · PREGUNTAS ══════════ -->
+  <section class="pantalla" id="pantalla-preguntas" aria-label="Preguntas">
+    <div class="cabecera-progreso">
+      <div class="mini-mapa">
+        <svg id="mini-radar" viewBox="0 0 128 128" role="img" aria-label="Tu mapa dibujándose mientras respondes"></svg>
+      </div>
+      <div class="fila-progreso">
+        <span class="eje-actual" id="eje-actual"></span>
+        <span class="contador" id="contador"></span>
+      </div>
+      <div class="barra-pista" role="progressbar" aria-label="Progreso del mapa" aria-valuemin="0" aria-valuemax="21" id="barra-aria">
+        <div class="barra-relleno" id="barra-relleno"></div>
+      </div>
+    </div>
+
+    <div class="tarjeta-pregunta" id="tarjeta-pregunta">
+      <h2 id="texto-pregunta" aria-live="polite"></h2>
+      <div class="opciones" id="opciones" role="radiogroup" aria-label="Tu respuesta"></div>
+      <div class="pie-pregunta">
+        <button class="boton boton-secundario" id="boton-anterior">← Anterior</button>
+        <button class="interruptor" id="boton-autoavance" aria-pressed="true">
+          <span class="luz" aria-hidden="true"></span>
+          Avanzar solo
+        </button>
+      </div>
+      <p class="pista-teclado">Teclas 1 a 5 para responder · flechas para moverte</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 3 · RESULTADO ══════════ -->
+  <section class="pantalla resultado" id="pantalla-resultado" aria-label="Tu resultado">
+
+    <div class="banda-compartido" id="banda-compartido">
+      <p>Estás viendo el mapa de otra persona. El tuyo tardará unos dos minutos.</p>
+      <button class="boton boton-secundario" id="boton-hacer-mio">Hacer el mío</button>
+    </div>
+
+    <span class="cejilla">Tu mapa está listo</span>
+    <h2>Así se dibuja tu mente</h2>
+    <p class="picos" id="texto-picos"></p>
+
+    <div class="marco-radar">
+      <svg id="radar" viewBox="0 0 480 460" role="img" aria-label="Mapa de tus 7 rasgos"></svg>
+      <div class="firma-radar">El mapa de tu cerebro autista</div>
+    </div>
+
+    <div class="acciones-mapa">
+      <button class="boton-accion" id="boton-compartir">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        Compartir
+      </button>
+      <button class="boton-accion" id="boton-descargar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar
+      </button>
+      <button class="boton-accion" id="boton-enlace">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        Copiar enlace
+      </button>
+    </div>
+    <p class="recado" id="recado" role="status"></p>
+
+    <div class="aviso-coherencia" id="aviso-coherencia"></div>
+
+    <div id="contenedor-par"></div>
+
+    <p class="legal-mini">Este resultado es <strong>orientativo y educativo</strong>. No constituye un diagnóstico ni una evaluación clínica. Si quieres una valoración formal, búscala con un profesional especializado en autismo adulto.</p>
+
+    <div class="separador" aria-hidden="true">◆</div>
+
+    <div class="bloque">
+      <span class="cejilla">Tu lectura</span>
+      <h2>Los 7 rasgos, de más a menos presentes</h2>
+      <p class="sub">Aquí no hay puntuaciones buenas ni malas. Un rasgo muy presente aparece más veces y con más fuerza, con su coste y con su valor.</p>
+      <div id="lista-ejes"></div>
+    </div>
+
+    <div class="pie">
+      <p class="eslogan">Singular by design · Lo singular, en plural</p>
+      <p>Resultado orientativo y educativo, no diagnóstico. Ninguna respuesta se envía ni se guarda fuera de tu dispositivo.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ⚙️ CONFIGURACIÓN — lo único que hay que tocar para publicar
+   ════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  // Dominio del recurso. Se usa al compartir y se graba en el PNG.
+  SITIO: "https://mapacerebroautista.vercel.app/",
+
+  // Milisegundos que espera el avance automático tras responder.
+  AUTOAVANCE_MS: 380,
+
+  // Avance automático activado de salida. La persona puede apagarlo.
+  AUTOAVANCE_POR_DEFECTO: true,
+
+  // Cortes de banda sobre 0-100 ya normalizado.
+  // 62 equivale a una media de 3,5 sobre 5. 31 equivale a 2,25 sobre 5.
+  CORTE_ALTA: 62,
+  CORTE_MEDIA: 31,
+
+  // Si la distancia entre el rasgo más alto y la mediana no llega a esto,
+  // el perfil se considera repartido y no se anuncian dos picos.
+  UMBRAL_PERFIL_PLANO: 12,
+
+  // Métrica anónima. Desactivada. Si algún día quieres saber cuánta gente
+  // empieza y cuánta termina, conecta aquí Plausible, Umami o similar.
+  // No se envía ninguna respuesta, solo el nombre del evento.
+  EVENTOS: false
+};
+
+function evento(nombre, datos){
+  if (!CONFIG.EVENTOS) return;
+  // Ejemplo con Plausible:
+  // if (window.plausible) window.plausible(nombre, { props: datos || {} });
+}
+
+/* ════════════════════════════════════════════════════════════
+   DATOS · 7 ejes × 3 afirmaciones
+   ────────────────────────────────────────────────────────────
+   invertida: true  → el acuerdo indica MENOS presencia del rasgo.
+   Hay una por eje. Sirven para dos cosas: romper el automatismo
+   de ir marcando siempre el mismo número, y detectar después si
+   las respuestas se contradicen entre sí.
+
+   ✂️ Para añadir un eje nuevo basta con añadir un objeto aquí y
+   sus posiciones en ORDEN. El radar, el cálculo y el PNG se
+   adaptan solos al número de ejes.
+   ════════════════════════════════════════════════════════════ */
+const EJES = [
+  {
+    id:"masking", nombre:"Enmascaramiento", corto:"Masking",
+    preguntas:[
+      { texto:"Ensayo cómo voy a comportarme antes de una situación social." },
+      { texto:"En la mayoría de sitios me comporto igual que cuando estoy a solas.", invertida:true },
+      { texto:"Después de socializar acabo agotado, aunque por fuera no se note." }
+    ],
+    lectura:{
+      alta:"El masking ocupa un lugar central en tu vida social: ensayas, ajustas y sostienes una versión calculada de ti en muchos contextos. Es una habilidad sofisticada que te ha abierto puertas, y también una de las más caras en energía. Que nadie lo note no significa que no te cueste.",
+      media:"Usas la máscara de forma selectiva: en algunos entornos te ajustas mucho y en otros te permites bajar la guardia. Esa flexibilidad indica que, aunque sea de forma intuitiva, ya distingues dónde te compensa el coste y dónde no.",
+      baja:"El masking no es tu estrategia principal: te muestras bastante tal cual eres, o el ajuste social no te drena tanto como a otras personas autistas. Esa energía que no gastas en sostener un personaje queda libre para otras cosas."
+    },
+    pasos:{
+      alta:"Elige un contexto seguro, una persona o un lugar, y baja la máscara un 10% esta semana. Observa qué pasa con tu energía al final del día.",
+      media:"Haz una lista de tus tres entornos habituales y ponle a cada uno una nota de esfuerzo del 1 al 10. Empieza por el más caro.",
+      baja:"Anota en qué momentos concretos sí te ajustas. Suelen ser pocos y muy específicos, y tenerlos localizados te evita las sorpresas."
+    }
+  },
+  {
+    id:"sensorial", nombre:"Hipersensibilidad sensorial", corto:"Sensorial",
+    preguntas:[
+      { texto:"Ciertos ruidos, luces o texturas me resultan insoportables cuando a otros no les afectan." },
+      { texto:"Puedo pasar un rato largo en un sitio ruidoso o muy iluminado sin que me afecte.", invertida:true },
+      { texto:"Noto detalles del entorno, un zumbido o una etiqueta, que los demás ni perciben." }
+    ],
+    lectura:{
+      alta:"Tu sistema sensorial trabaja con el volumen alto: captas capas del entorno que para la mayoría ni existen. Esa finura perceptiva es real y útil, y también explica por qué ciertos lugares te agotan o directamente te expulsan. No es exageración, es información que tu cuerpo te da antes que a nadie.",
+      media:"Hay estímulos concretos que te afectan de verdad, aunque lo sensorial no domina todo tu día. Ese perfil intermedio tiene una ventaja: con identificar tus disparadores específicos ganas mucho margen de maniobra sin grandes cambios de vida.",
+      baja:"Lo sensorial no parece ser tu frente principal: el entorno te afecta dentro de rangos manejables. Aun así, conviene saber qué estímulos puntuales te incomodan, porque suelen sumarse al cansancio sin avisar."
+    },
+    pasos:{
+      alta:"Apunta tus 3 estímulos más molestos y prepara una defensa concreta para el peor: auriculares, gafas de sol, ruta alternativa.",
+      media:"Identifica el único sitio que te deja peor de lo normal y cámbiale una variable: la hora, la mesa, la ropa que llevas.",
+      baja:"Repasa la última semana buscando el rato en el que acabaste con dolor de cabeza. Suele haber un estímulo detrás que no habías contado."
+    }
+  },
+  {
+    id:"regulacion", nombre:"Umbral de sobrecarga", corto:"Regulación",
+    preguntas:[
+      { texto:"Noto con antelación cuándo me estoy acercando a mi límite y puedo parar a tiempo.", invertida:true },
+      { texto:"Cuando me sobrepaso, llego a un punto en el que me bloqueo o estallo." },
+      { texto:"Necesito recuperarme a solas un buen rato tras un día intenso." }
+    ],
+    lectura:{
+      alta:"Tu energía funciona por umbrales: aguantas mucho, en silencio, y de pronto el sistema se cierra o estalla. No es falta de control, es un sistema nervioso que llega al límite sin emitir señales intermedias claras. Aprender a leer las pocas que da cambia el juego.",
+      media:"Te saturas, pero sueles tener algo de margen entre la primera señal y el bloqueo. Ese margen es tu mejor herramienta: cuanto antes detectes que el vaso se está llenando, más opciones tienes de vaciarlo a tiempo.",
+      baja:"La sobrecarga extrema no parece frecuente en ti, o has construido, quizá sin darte cuenta, rutinas que te protegen de llegar al límite. Vale la pena identificar cuáles son, para defenderlas cuando la vida se complique."
+    },
+    pasos:{
+      alta:"Elige una señal corporal temprana, mandíbula, hombros o irritabilidad, y revísala dos veces al día durante una semana.",
+      media:"Cuando notes la primera señal, para diez minutos. No hace falta que sea un descanso completo, basta con interrumpir la subida.",
+      baja:"Escribe qué haces ya que te mantiene lejos del límite. Eso es un sistema, y conviene tenerlo por escrito antes de que llegue una temporada mala."
+    }
+  },
+  {
+    id:"rutina", nombre:"Previsibilidad", corto:"Anticipación",
+    preguntas:[
+      { texto:"Un cambio de planes de última hora me genera ansiedad real, no solo fastidio." },
+      { texto:"Tengo rutinas que sigo casi siempre del mismo modo." },
+      { texto:"Improviso el día sin problema, aunque no sepa de antemano qué va a pasar.", invertida:true }
+    ],
+    lectura:{
+      alta:"Tu mente rinde al máximo cuando sabe qué viene: la previsibilidad no es rigidez, es tu forma de liberar recursos para lo que importa. El coste aparece cuando el plan cambia sin aviso, y ahí el malestar es real, no un capricho. Diseñar tu vida con estructura es legítimo.",
+      media:"Te apoyas en rutinas y agradeces la antelación, pero un cambio razonable no te desmonta el día. Estás en un punto donde pequeños sistemas, avisos y planes B, te dan mucha estabilidad con poco esfuerzo.",
+      baja:"La improvisación no te cuesta especialmente, o tus rutinas son más flexibles que fijas. Eso te da adaptabilidad. Solo vigila que la falta de estructura no te pase factura en épocas de mucha carga."
+    },
+    pasos:{
+      alta:"Escribe un plan B para tu situación más imprevisible de la semana. Saber qué harás si algo cambia abarata el cambio.",
+      media:"Pide que te avisen con antelación en el único sitio donde los cambios te pillan siempre. Con una persona basta para notar la diferencia.",
+      baja:"Comprueba si tu flexibilidad te está costando estructura en las semanas de más carga. Ahí es donde suele pasar factura."
+    }
+  },
+  {
+    id:"rumiacion", nombre:"Rumiación", corto:"Rumiación",
+    preguntas:[
+      { texto:"Le doy vueltas a una conversación días después de tenerla." },
+      { texto:"Los pensamientos incómodos se me van solos al poco rato.", invertida:true },
+      { texto:"Reproduzco mentalmente errores o situaciones incómodas del pasado." }
+    ],
+    lectura:{
+      alta:"Tu mente repasa: conversaciones, errores y escenas que ya pasaron vuelven una y otra vez en bucle. Es el reverso de una memoria potente y un análisis fino, porque la misma maquinaria que te hace detectar patrones también reabre expedientes cerrados. El objetivo no es dejar de pensar, es cerrar bucles antes.",
+      media:"Le das vueltas a las cosas más que la media, pero los bucles suelen agotarse solos o con un pequeño empujón. Tener una vía de salida preparada, escribir, hablar o moverte, te ahorra las noches malas.",
+      baja:"Los pensamientos en bucle no parecen tu batalla principal: sueltas relativamente rápido. Esa capacidad de pasar página es un recurso valioso, sobre todo en semanas con mucha fricción social."
+    },
+    pasos:{
+      alta:"Cuando detectes un bucle, escríbelo en una nota con la fecha. Sacarlo de la cabeza al papel le quita parte de la fuerza.",
+      media:"Pon un límite horario al repaso: si algo vuelve después de las diez de la noche, va a la lista de mañana.",
+      baja:"Fíjate en qué haces cuando algo se te va solo de la cabeza. Ese gesto es replicable en las semanas malas."
+    }
+  },
+  {
+    id:"foco", nombre:"Foco profundo", corto:"Hiperfoco",
+    preguntas:[
+      { texto:"Reparto mi atención entre varios temas sin engancharme mucho a ninguno.", invertida:true },
+      { texto:"Cuando algo me interesa, me sumerjo durante horas sin notar el tiempo." },
+      { texto:"Acumulo conocimiento muy profundo sobre temas concretos." }
+    ],
+    lectura:{
+      alta:"Cuando algo te interesa, desapareces dentro: horas que se sienten como minutos y un conocimiento que crece en vertical. Ese foco es uno de tus mayores activos, y el coste está en las transiciones y en lo que queda fuera del túnel, comer, descansar, responder. Protege el fondo, amortigua los bordes.",
+      media:"Puedes sumergirte en lo que te interesa, aunque mantienes cierta capacidad de entrar y salir. Es un equilibrio útil: disfrutas del foco sin que el resto de tu vida quede en pausa cada vez.",
+      baja:"El hiperfoco no parece tu modo por defecto, o tu atención se reparte de otra manera. Si quieres profundidad en algo concreto, probablemente la consigas más por constancia que por inmersión, y eso también funciona."
+    },
+    pasos:{
+      alta:"Pon una alarma puente 15 minutos antes de tener que salir del foco. No para cortar en seco, sino para aterrizar sin choque.",
+      media:"Reserva un bloque de dos horas sin interrupciones para tu tema. La profundidad necesita pista de despegue.",
+      baja:"Si quieres profundidad en algo, cógela por constancia: veinte minutos fijos al día rinden más que esperar a que llegue la inmersión."
+    }
+  },
+  {
+    id:"directa", nombre:"Comunicación directa", corto:"Comunicación",
+    preguntas:[
+      { texto:"Digo lo que pienso aunque no sea lo socialmente esperado." },
+      { texto:"Prefiero que me hablen de forma literal y directa, sin indirectas." },
+      { texto:"Me muevo con soltura en las indirectas y en la conversación de cortesía.", invertida:true }
+    ],
+    lectura:{
+      alta:"Dices lo que piensas y prefieres que hagan lo mismo contigo: lo literal te parece honesto, y la charla superficial, un peaje. Esa claridad es un valor enorme en un mundo de indirectas, aunque a veces se pague socialmente. No es un defecto de comunicación, es otro estilo, igual de válido.",
+      media:"Tiras hacia lo directo, pero has aprendido a modular según el contexto. Esa mezcla te permite ser claro sin tanto coste social, aunque a veces te quedes con ganas de decir más.",
+      baja:"La comunicación indirecta no te resulta especialmente costosa, o has automatizado bien sus códigos. Eso suaviza muchas interacciones. Asegúrate solo de que esa fluidez no te lleve a callarte lo importante."
+    },
+    pasos:{
+      alta:"Dile explícitamente a una persona de confianza cómo prefieres que te hable: literal, directo y sin indirectas.",
+      media:"En la próxima conversación importante, di en voz alta lo que has entendido antes de responder. Ahorra la mitad de los malentendidos.",
+      baja:"Comprueba que la fluidez social no te esté llevando a callarte lo importante. Suele salir barato en el momento y caro después."
+    }
+  }
+];
+
+/* ════════════════════════════════════════════════════════════
+   ORDEN DE LAS PREGUNTAS
+   ────────────────────────────────────────────────────────────
+   Tres vueltas completas a los 7 ejes con una permutación
+   distinta en cada vuelta. Nunca salen dos afirmaciones del
+   mismo eje seguidas, ni siquiera en el salto de una vuelta a
+   la siguiente. Así la respuesta no se ancla en la anterior.
+   Cada par es [índice de eje, índice de pregunta].
+   ════════════════════════════════════════════════════════════ */
+const ORDEN = [
+  [0,0],[3,0],[5,0],[1,0],[6,0],[2,0],[4,0],
+  [6,1],[2,1],[4,1],[5,1],[0,1],[3,1],[1,1],
+  [4,2],[0,2],[6,2],[1,2],[3,2],[5,2],[2,2]
+];
+
+const ETIQUETAS_ESCALA = ["Nada de acuerdo","Poco","A veces","Bastante","Totalmente de acuerdo"];
+const NOMBRE_BANDA = { alta:"Muy presente", media:"Presente", baja:"Poco presente" };
+
+
+/* ════════════════════════════════════════════════════════════
+   LECTURA DEL PAR
+   ────────────────────────────────────────────────────────────
+   Lo que cuenta de un radar es la forma, no dos picos sueltos.
+   Aquí están las 21 combinaciones posibles de los dos rasgos
+   más presentes. La clave se escribe con los índices ordenados
+   de menor a mayor, separados por guion.
+   ════════════════════════════════════════════════════════════ */
+const PARES = {
+  "0-1":{ nombre:"La antena encendida y la cara puesta", texto:"Captas más de lo que hay en la sala y además sostienes una versión ajustada de ti mientras lo haces. Son dos trabajos a la vez sobre el mismo sistema. Por eso un sitio con ruido y gente te deja fuera de juego mucho antes que a los demás." },
+  "0-2":{ nombre:"Aguantar hasta que salta", texto:"La máscara tapa las señales de saturación, también para ti. Sostienes el tipo mientras el sistema se llena y el aviso llega cuando ya no queda margen. El punto donde se interviene está antes: en permitirte parecer cansado cuando lo estás." },
+  "0-3":{ nombre:"El guion y el plan", texto:"Funcionas con un guion social preparado y con un plan del día. Cuando el plan cambia, el guion deja de servir también, y tienes que improvisar las dos cosas a la vez. De ahí que un imprevisto pequeño te salga tan caro." },
+  "0-4":{ nombre:"La grabación y la revisión", texto:"Actúas durante la conversación y después la reproduces buscando el fallo. La máscara te da material infinito que revisar, porque siempre hay un gesto que pudo salir mejor. El bucle no es inseguridad, es control de calidad sobre un papel que nadie te pidió." },
+  "0-5":{ nombre:"Dos mundos separados", texto:"Dentro de tu tema eres exacto y sin filtro, fuera te ajustas. Es la combinación que más se confunde con timidez selectiva. En realidad es que solo hay un sitio donde puedes dejar de traducir." },
+  "0-6":{ nombre:"El freno y el impulso", texto:"Piensas de forma directa y te frenas para encajar. Esa fricción constante entre lo que ibas a decir y lo que acabas diciendo es cara. Elegir bien dónde sueltas el freno te ahorra más energía que cualquier técnica de gestión." },
+  "1-2":{ nombre:"El vaso que se llena por fuera", texto:"Tu carga no viene tanto de la gente como del entorno. Ruido, luz y textura llenan el depósito antes de que empiece lo social, y el bloqueo llega sin que haya pasado nada aparente. Cambiar de sitio te da más que cambiar de actitud." },
+  "1-3":{ nombre:"Territorio conocido", texto:"Tus rutinas hacen más de lo que parece: te llevan por sitios cuyo perfil sensorial ya conoces. Lo que desde fuera se lee como manía de ir siempre al mismo bar es en realidad un mapa de entornos seguros. Tiene todo el sentido defenderlo." },
+  "1-4":{ nombre:"Nada se archiva", texto:"Registras mucho y sueltas poco. El detalle que captaste en la reunión vuelve por la noche con todos los demás detalles. Tu memoria trabaja con material de alta resolución, y eso también significa que los archivos pesan más." },
+  "1-5":{ nombre:"Profundidad en los dos sentidos", texto:"La misma finura que te agota en un supermercado es la que te deja ver capas dentro de tu tema que nadie más distingue. No son dos rasgos, es el mismo aparato aplicado a cosas distintas. Uno no se apaga sin bajar el otro." },
+  "1-6":{ nombre:"Lo que se ve y se dice", texto:"Notas lo que pasa en la sala y además lo nombras. Es una combinación incómoda en entornos donde se finge que no pasa nada. Ser la persona que dice que hay un zumbido tiene coste social y también resuelve problemas reales." },
+  "2-3":{ nombre:"La estructura como cortafuegos", texto:"La previsibilidad no es una preferencia estética, es lo que mantiene tu sistema por debajo del umbral. Cuando el plan cae no pierdes comodidad, pierdes el margen que te separaba de la sobrecarga. Por eso reaccionas a un cambio pequeño como si fuera grande." },
+  "2-4":{ nombre:"El día no termina cuando termina", texto:"Aguantas la jornada y después la procesas entera en la cama. La recuperación no llega porque el sistema sigue trabajando en horas que tú contabas como descanso. Cerrar el día por escrito hace más por tu energía que dormir una hora más." },
+  "2-5":{ nombre:"El túnel y el desplome", texto:"Dentro del foco no notas hambre, sed ni cansancio, y al salir te llega todo junto. No es que te sobrepases por hacer demasiado, es que el aviso viene desactivado mientras estás dentro. Las alarmas externas funcionan mejor aquí que la fuerza de voluntad." },
+  "2-6":{ nombre:"Cuando ya no queda filtro", texto:"Bajo carga, lo primero que se cae es el envoltorio. Dices lo que piensas sin la capa de cortesía y luego te lo cobras a ti mismo. La frase no era el problema, el problema era el momento en el que salió." },
+  "3-4":{ nombre:"Ensayo general", texto:"Anticipas para tener el terreno controlado y repasas después para entender qué pasó. Tu mente trabaja el mismo suceso dos veces, antes y después. Reducir una de las dos pasadas libera más de lo que parece." },
+  "3-5":{ nombre:"El carril y la inmersión", texto:"La estructura no te limita, te sostiene el foco. Cuando el marco del día está resuelto tu profundidad tiene por dónde ir, y cuando el marco se rompe la inmersión se va con él. Proteger la rutina es proteger el trabajo bueno." },
+  "3-6":{ nombre:"Las reglas claras", texto:"Quieres saber qué va a pasar y quieres que te lo digan tal cual. Los entornos ambiguos, con normas implícitas y planes que se dan por supuestos, son tu peor terreno. No es que necesites control, es que necesitas información." },
+  "4-5":{ nombre:"La misma máquina", texto:"Analizas en profundidad, y ese motor no distingue entre un problema interesante y una conversación de hace tres días. La rumiación es tu hiperfoco apuntando a algo que no tiene solución. Darle un objeto mejor funciona más que intentar apagarlo." },
+  "4-6":{ nombre:"Lo dicho y su factura", texto:"Dices lo que piensas y después revisas cómo cayó. La combinación produce esa secuencia conocida: claridad en el momento, repaso por la noche. Ninguna de las dos partes sobra, solo conviene decidir con quién te sale a cuenta." },
+  "5-6":{ nombre:"Sin rodeos y hasta el fondo", texto:"Vas al fondo de los temas y al grano en la forma. En una conversación sobre algo que te interesa eso es un regalo, y en una charla de ascensor no encaja. La diferencia entre esas dos situaciones explica casi todo tu resultado social." }
+};
+
+/* ════════════════════════════════════════════════════════════
+   ESTADO
+   ════════════════════════════════════════════════════════════ */
+const TOTAL = ORDEN.length;
+const CLAVE_SESION = "mapa-cerebro-autista-v2";
+
+let respuestas    = EJES.map(e => e.preguntas.map(() => null)); // 1 a 5 o null
+let indiceActual  = 0;
+let bloqueado     = false;
+let puntuaciones  = [];
+let autoavance    = CONFIG.AUTOAVANCE_POR_DEFECTO;
+let modoCompartido = false;
+
+const $ = id => document.getElementById(id);
+const pantallas = {
+  intro:     $("pantalla-intro"),
+  preguntas: $("pantalla-preguntas"),
+  resultado: $("pantalla-resultado")
+};
+
+function mostrarPantalla(nombre){
+  Object.values(pantallas).forEach(p => p.classList.remove("activa"));
+  pantallas[nombre].classList.add("activa");
+  window.scrollTo({ top:0, behavior:"instant" });
+}
+
+/* ── Guardado en la sesión ──────────────────────────────────
+   sessionStorage, no localStorage: se borra al cerrar la
+   pestaña y nunca sale del dispositivo. Solo evita perder 21
+   respuestas por una recarga accidental. */
+function guardarSesion(){
+  try{
+    sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ respuestas, indiceActual }));
+  }catch(e){ /* modo privado o almacenamiento lleno */ }
+}
+function leerSesion(){
+  try{
+    const bruto = sessionStorage.getItem(CLAVE_SESION);
+    if (!bruto) return null;
+    const d = JSON.parse(bruto);
+    if (!Array.isArray(d.respuestas) || d.respuestas.length !== EJES.length) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function borrarSesion(){
+  try{ sessionStorage.removeItem(CLAVE_SESION); }catch(e){}
+}
+
+/* ════════════════════════════════════════════════════════════
+   CÁLCULO
+   ────────────────────────────────────────────────────────────
+   La escala va de 1 a 5, así que el mínimo bruto es n y el
+   máximo 5n. Se resta el suelo para que el resultado ocupe de
+   verdad el rango 0-100 y un "nada de acuerdo" en todo dé 0.
+   Las afirmaciones invertidas se dan la vuelta antes de sumar.
+   ════════════════════════════════════════════════════════════ */
+function valorEfectivo(eje, q, v){
+  return EJES[eje].preguntas[q].invertida ? (6 - v) : v;
+}
+
+function calcularPuntuaciones(){
+  return EJES.map((eje, e) => {
+    let suma = 0, n = 0;
+    eje.preguntas.forEach((p, q) => {
+      const v = respuestas[e][q];
+      if (v === null) return;
+      suma += valorEfectivo(e, q, v);
+      n++;
+    });
+    if (n === 0) return 0;
+    return Math.round((suma - n) / (4 * n) * 100);
+  });
+}
+
+function banda(p){
+  if (p >= CONFIG.CORTE_ALTA)  return "alta";
+  if (p >= CONFIG.CORTE_MEDIA) return "media";
+  return "baja";
+}
+
+function ordenDescendente(puntos){
+  return puntos.map((p,i) => ({p,i})).sort((a,b) => b.p - a.p || a.i - b.i);
+}
+
+/* Perfil repartido: si el más alto apenas despunta sobre la
+   mediana, anunciar "tus dos picos" sería inventar una forma
+   que el mapa no tiene. */
+function perfilPlano(puntos){
+  const orden = ordenDescendente(puntos).map(x => x.p);
+  const mediana = orden[Math.floor(orden.length / 2)];
+  return (orden[0] - mediana) < CONFIG.UMBRAL_PERFIL_PLANO;
+}
+
+/* Coherencia: detecta el piloto automático. Dos señales, la
+   respuesta calcada en casi todo el test y la contradicción
+   entre afirmaciones directas e invertidas del mismo eje. */
+function revisarCoherencia(){
+  const planas = [];
+  respuestas.forEach(fila => fila.forEach(v => { if (v !== null) planas.push(v); }));
+  if (planas.length < TOTAL) return null;
+
+  const iguales = {};
+  planas.forEach(v => { iguales[v] = (iguales[v] || 0) + 1; });
+  const repeticionMaxima = Math.max(...Object.values(iguales));
+
+  let contradictorios = 0;
+  EJES.forEach((eje, e) => {
+    const directas = [], invertidas = [];
+    eje.preguntas.forEach((p, q) => {
+      const v = respuestas[e][q];
+      if (v === null) return;
+      (p.invertida ? invertidas : directas).push(v);
+    });
+    if (!directas.length || !invertidas.length) return;
+    const media = a => a.reduce((x,y) => x+y, 0) / a.length;
+    if ((media(directas) >= 4 && media(invertidas) >= 4) ||
+        (media(directas) <= 2 && media(invertidas) <= 2)) contradictorios++;
+  });
+
+  if (repeticionMaxima >= TOTAL - 2){
+    return "Has marcado casi la misma respuesta en las 21 afirmaciones, incluidas las que apuntan en direcciones opuestas. Puede ser exacto, y también puede que el test se te haya hecho largo. Si quieres, repítelo con más calma.";
+  }
+  if (contradictorios >= 4){
+    return "En varios rasgos has dado por buenas dos afirmaciones que dicen lo contrario. Eso pasa cuando algunas frases se leen a medias. El mapa sigue siendo útil como orientación, pero tómatelo con más margen del habitual.";
+  }
+  return null;
+}
+
+/* ════════════════════════════════════════════════════════════
+   GEOMETRÍA DEL RADAR — compartida por el SVG y el PNG
+   ════════════════════════════════════════════════════════════ */
+const N = EJES.length;
+function angulo(i){ return (Math.PI * 2 * i / N) - Math.PI / 2; }
+function punto(i, cx, cy, radio){
+  return [ cx + Math.cos(angulo(i)) * radio, cy + Math.sin(angulo(i)) * radio ];
+}
+
+const NS = "http://www.w3.org/2000/svg";
+function nodo(tag, attrs){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+
+/* Radar en SVG. Nada de canvas dentro del DOM: en algunos
+   visores móviles se queda sin contexto y se cae. */
+function dibujarRadar(svg, puntos, opciones){
+  const o = Object.assign({ cx:240, cy:238, r:142, etiquetas:true, destacados:[], animar:true }, opciones || {});
+  svg.innerHTML = "";
+
+  if (o.r > 80){
+    const defs = nodo("defs", {});
+    const grad = nodo("radialGradient", { id:"brillo-radar" });
+    grad.appendChild(nodo("stop", { offset:"0%",  "stop-color":"#DDA73E", "stop-opacity":".17" }));
+    grad.appendChild(nodo("stop", { offset:"70%", "stop-color":"#DDA73E", "stop-opacity":".04" }));
+    grad.appendChild(nodo("stop", { offset:"100%","stop-color":"#DDA73E", "stop-opacity":"0" }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+    svg.appendChild(nodo("circle", { cx:o.cx, cy:o.cy, r:o.r*1.12, fill:"url(#brillo-radar)" }));
+  }
+
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    svg.appendChild(nodo("polygon", {
+      points: Array.from({length:N}, (_,i) => punto(i, o.cx, o.cy, o.r*f).join(",")).join(" "),
+      fill:"none", stroke:"rgba(242,239,230,.10)", "stroke-width":1
+    }));
+  });
+
+  for (let i = 0; i < N; i++){
+    const [x,y] = punto(i, o.cx, o.cy, o.r);
+    svg.appendChild(nodo("line", { x1:o.cx, y1:o.cy, x2:x, y2:y, stroke:"rgba(242,239,230,.08)", "stroke-width":1 }));
+  }
+
+  const g = nodo("g", {});
+  if (o.animar){
+    g.style.transformOrigin = o.cx + "px " + o.cy + "px";
+    g.style.transform = "scale(0)";
+    g.style.transition = "transform .9s cubic-bezier(.2,.9,.3,1.05)";
+  }
+
+  const vertices = puntos.map((p,i) => punto(i, o.cx, o.cy, o.r * Math.max(p,0) / 100));
+  g.appendChild(nodo("polygon", {
+    points: vertices.map(p => p.join(",")).join(" "),
+    fill:"rgba(181,83,42,.30)", stroke:"#B5532A",
+    "stroke-width": o.r > 80 ? 2.5 : 1.6, "stroke-linejoin":"round"
+  }));
+
+  if (o.r > 80){
+    vertices.forEach(([x,y], i) => {
+      const alto = o.destacados.includes(i);
+      if (alto) g.appendChild(nodo("circle", { cx:x, cy:y, r:11, fill:"rgba(221,167,62,.15)" }));
+      g.appendChild(nodo("circle", {
+        cx:x, cy:y, r: alto ? 5 : 3.5,
+        fill: alto ? "#DDA73E" : "#B5532A",
+        stroke:"#1F1C17", "stroke-width":1.5
+      }));
+    });
+  }
+  svg.appendChild(g);
+
+  if (o.etiquetas){
+    for (let i = 0; i < N; i++){
+      const [x,y] = punto(i, o.cx, o.cy, o.r + 26);
+      const a = angulo(i);
+      let anclaje = "middle";
+      if (Math.cos(a) >  0.35) anclaje = "start";
+      if (Math.cos(a) < -0.35) anclaje = "end";
+      const alto = o.destacados.includes(i);
+
+      const t = nodo("text", {
+        x, y: y + (Math.sin(a) > 0.6 ? 10 : Math.sin(a) < -0.6 ? -2 : 4),
+        "text-anchor":anclaje,
+        "font-family":"'Archivo', system-ui, sans-serif",
+        "font-size": alto ? 13.5 : 12.5,
+        "font-weight": alto ? 700 : 500,
+        "letter-spacing":"0.04em",
+        fill: alto ? "#DDA73E" : "rgba(242,239,230,.62)"
+      });
+      t.textContent = EJES[i].corto;
+      svg.appendChild(t);
+    }
+  }
+
+  if (o.animar){
+    requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transform = "scale(1)"; }));
+  }
+}
+
+/* Mapa pequeño que se va dibujando mientras respondes.
+   Los ejes sin responder valen 0 y el polígono crece a la vista. */
+function actualizarMiniRadar(){
+  const parciales = EJES.map((eje, e) => {
+    let suma = 0, n = 0;
+    eje.preguntas.forEach((p, q) => {
+      const v = respuestas[e][q];
+      if (v === null) return;
+      suma += valorEfectivo(e, q, v);
+      n++;
+    });
+    if (n === 0) return 0;
+    // Se pondera por lo respondido para que el mapa crezca sin dar saltos
+    const parcial = (suma - n) / (4 * n) * 100;
+    return parcial * (n / eje.preguntas.length);
+  });
+  dibujarRadar($("mini-radar"), parciales, { cx:64, cy:64, r:46, etiquetas:false, animar:false });
+}
+
+/* ════════════════════════════════════════════════════════════
+   FLUJO DE PREGUNTAS
+   ════════════════════════════════════════════════════════════ */
+function pintarPregunta(){
+  const [e, q] = ORDEN[indiceActual];
+  const eje = EJES[e];
+
+  $("eje-actual").textContent = eje.corto;
+  $("contador").textContent   = (indiceActual + 1) + " / " + TOTAL;
+  $("barra-relleno").style.width = (indiceActual / TOTAL * 100) + "%";
+  $("barra-aria").setAttribute("aria-valuenow", indiceActual + 1);
+  $("texto-pregunta").textContent = eje.preguntas[q].texto;
+
+  const cont = $("opciones");
+  cont.innerHTML = "";
+  const guardado = respuestas[e][q];
+
+  for (let v = 1; v <= 5; v++){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opcion" + (guardado === v ? " elegida" : "");
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", guardado === v ? "true" : "false");
+    // Tabulación itinerante: solo una opción entra en el orden de tabulación
+    btn.tabIndex = (guardado === v || (guardado === null && v === 1)) ? 0 : -1;
+    btn.dataset.valor = v;
+    btn.innerHTML = '<span class="num">' + v + '</span><span>' + ETIQUETAS_ESCALA[v-1] + '</span>';
+    btn.addEventListener("click", () => elegir(v));
+    btn.addEventListener("keydown", moverFoco);
+    cont.appendChild(btn);
+  }
+
+  $("boton-anterior").disabled = (indiceActual === 0);
+  actualizarMiniRadar();
+}
+
+function moverFoco(ev){
+  const teclas = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 };
+  if (!(ev.key in teclas)) return;
+  ev.preventDefault();
+  const opciones = [...document.querySelectorAll(".opcion")];
+  const actual = opciones.indexOf(ev.currentTarget);
+  const destino = (actual + teclas[ev.key] + opciones.length) % opciones.length;
+  opciones.forEach(o => o.tabIndex = -1);
+  opciones[destino].tabIndex = 0;
+  opciones[destino].focus();
+}
+
+function elegir(valor){
+  if (bloqueado) return;
+  const [e, q] = ORDEN[indiceActual];
+  respuestas[e][q] = valor;
+  guardarSesion();
+
+  document.querySelectorAll(".opcion").forEach(o => {
+    const suyo = Number(o.dataset.valor) === valor;
+    o.classList.toggle("elegida", suyo);
+    o.setAttribute("aria-checked", suyo ? "true" : "false");
+    o.tabIndex = suyo ? 0 : -1;
+  });
+  actualizarMiniRadar();
+
+  if (!autoavance) return;
+  bloqueado = true;
+  setTimeout(() => {
+    bloqueado = false;
+    avanzar();
+  }, CONFIG.AUTOAVANCE_MS);
+}
+
+function avanzar(){
+  if (indiceActual < TOTAL - 1){
+    indiceActual++;
+    guardarSesion();
+    transicion();
+  } else if (respuestas.every(f => f.every(v => v !== null))){
+    terminar();
+  }
+}
+
+function transicion(){
+  const tarjeta = $("tarjeta-pregunta");
+  tarjeta.classList.add("saliendo");
+  setTimeout(() => {
+    tarjeta.classList.remove("saliendo");
+    pintarPregunta();
+  }, 160);
+}
+
+document.addEventListener("keydown", ev => {
+  if (!pantallas.preguntas.classList.contains("activa")) return;
+  if (ev.key >= "1" && ev.key <= "5"){ elegir(Number(ev.key)); return; }
+  if (ev.key === "Enter" && !autoavance){ avanzar(); }
+});
+
+$("boton-anterior").addEventListener("click", () => {
+  if (indiceActual > 0 && !bloqueado){ indiceActual--; guardarSesion(); transicion(); }
+});
+
+$("boton-autoavance").addEventListener("click", () => {
+  autoavance = !autoavance;
+  $("boton-autoavance").setAttribute("aria-pressed", autoavance ? "true" : "false");
+  $("boton-anterior").insertAdjacentElement("afterend", $("boton-autoavance"));
+  if (!autoavance) mostrarBotonSiguiente(); else quitarBotonSiguiente();
+});
+
+function mostrarBotonSiguiente(){
+  if ($("boton-siguiente")) return;
+  const btn = document.createElement("button");
+  btn.className = "boton boton-secundario";
+  btn.id = "boton-siguiente";
+  btn.textContent = "Siguiente →";
+  btn.addEventListener("click", avanzar);
+  $("boton-autoavance").insertAdjacentElement("afterend", btn);
+}
+function quitarBotonSiguiente(){
+  const btn = $("boton-siguiente");
+  if (btn) btn.remove();
+}
+
+function empezar(desdeCero){
+  if (desdeCero){
+    respuestas = EJES.map(e => e.preguntas.map(() => null));
+    indiceActual = 0;
+    borrarSesion();
+  }
+  evento("mapa_iniciado");
+  mostrarPantalla("preguntas");
+  pintarPregunta();
+}
+
+$("boton-empezar").addEventListener("click", () => empezar(true));
+$("boton-continuar").addEventListener("click", () => { evento("mapa_retomado"); mostrarPantalla("preguntas"); pintarPregunta(); });
+$("boton-reiniciar").addEventListener("click", () => empezar(true));
+
+/* ════════════════════════════════════════════════════════════
+   RESULTADO
+   ════════════════════════════════════════════════════════════ */
+function terminar(){
+  $("barra-relleno").style.width = "100%";
+  puntuaciones = calcularPuntuaciones();
+  const aviso = revisarCoherencia();
+  borrarSesion();
+  evento("mapa_terminado");
+  pintarResultado(puntuaciones, aviso, false);
+  history.replaceState(null, "", "#" + codificar(puntuaciones));
+}
+
+function pintarResultado(puntos, avisoCoherencia, compartido){
+  modoCompartido = compartido;
+  const orden = ordenDescendente(puntos);
+  const plano = perfilPlano(puntos);
+  const destacados = plano ? [] : [orden[0].i, orden[1].i];
+
+  $("banda-compartido").classList.toggle("visible", compartido);
+
+  $("texto-picos").innerHTML = plano
+    ? "Tu perfil sale repartido: los siete rasgos aparecen con una fuerza parecida y ninguno despunta sobre el resto. Eso también es una forma, y se lee rasgo a rasgo más abajo."
+    : "Tus dos rasgos más presentes: <strong>" + EJES[orden[0].i].nombre + "</strong> y <strong>" + EJES[orden[1].i].nombre + "</strong>.";
+
+  mostrarPantalla("resultado");
+  dibujarRadar($("radar"), puntos, { destacados });
+
+  const cajaAviso = $("aviso-coherencia");
+  if (avisoCoherencia){
+    cajaAviso.innerHTML = "<strong>Un apunte sobre tus respuestas.</strong> " + avisoCoherencia;
+    cajaAviso.classList.add("visible");
+  } else {
+    cajaAviso.classList.remove("visible");
+  }
+
+  pintarPar(plano ? null : destacados);
+  pintarEjes(puntos);
+}
+
+function clavePar(a, b){ return Math.min(a,b) + "-" + Math.max(a,b); }
+
+function pintarPar(destacados){
+  const cont = $("contenedor-par");
+  cont.innerHTML = "";
+  if (!destacados) return;
+  const par = PARES[clavePar(destacados[0], destacados[1])];
+  if (!par) return;
+  const caja = document.createElement("div");
+  caja.className = "tarjeta-par";
+  caja.innerHTML =
+    '<span class="cejilla">Tu combinación</span>' +
+    '<h3>' + par.nombre + '</h3>' +
+    '<p>' + par.texto + '</p>';
+  cont.appendChild(caja);
+}
+
+function pintarEjes(puntos){
+  const cont = $("lista-ejes");
+  cont.innerHTML = "";
+  ordenDescendente(puntos).forEach(({p, i}, posicion) => {
+    const eje = EJES[i];
+    const b = banda(p);
+    const t = document.createElement("article");
+    t.className = "tarjeta-eje" + (posicion === 0 ? " destacada" : "");
+    t.innerHTML =
+      '<div class="cabeza-eje"><h3>' + eje.nombre + '</h3><span class="puntaje ' + b + '">' + p + '</span></div>' +
+      '<span class="chip-banda ' + b + '">' + NOMBRE_BANDA[b] + '</span>' +
+      '<div class="mini-barra"><span style="width:' + p + '%"></span></div>' +
+      '<p class="lectura">' + eje.lectura[b] + '</p>' +
+      '<p class="primer-paso"><strong>Primer paso</strong>' + eje.pasos[b] + '</p>';
+    cont.appendChild(t);
+  });
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ENLACE COMPARTIBLE — las 7 puntuaciones caben en el hash
+   ════════════════════════════════════════════════════════════ */
+function codificar(puntos){
+  return "m=" + puntos.map(p => String(Math.max(0, Math.min(100, p))).padStart(3, "0")).join("");
+}
+function decodificar(hash){
+  const m = /m=(\d+)/.exec(hash || "");
+  if (!m) return null;
+  const bruto = m[1];
+  if (bruto.length !== N * 3) return null;
+  const puntos = [];
+  for (let i = 0; i < N; i++){
+    const v = Number(bruto.slice(i*3, i*3+3));
+    if (!Number.isFinite(v) || v < 0 || v > 100) return null;
+    puntos.push(v);
+  }
+  return puntos;
+}
+
+function recado(texto){
+  $("recado").textContent = texto;
+  setTimeout(() => { if ($("recado").textContent === texto) $("recado").textContent = ""; }, 4000);
+}
+
+$("boton-enlace").addEventListener("click", async () => {
+  const url = CONFIG.SITIO.replace(/#.*$/, "") + "#" + codificar(puntuaciones);
+  try{
+    await navigator.clipboard.writeText(url);
+    recado("Enlace copiado. Quien lo abra verá este mapa.");
+  }catch(e){
+    recado(url);
+  }
+});
+
+$("boton-hacer-mio").addEventListener("click", () => {
+  history.replaceState(null, "", window.location.pathname);
+  $("banda-compartido").classList.remove("visible");
+  empezar(true);
+});
+
+/* ════════════════════════════════════════════════════════════
+   PNG PARA COMPARTIR
+   ────────────────────────────────────────────────────────────
+   Todo se pinta directamente en el lienzo, sin rasterizar el
+   SVG. Un SVG serializado y pasado por new Image() no carga
+   las tipografías web, así que las etiquetas del mapa salían
+   con otra fuente. El lienzo se crea suelto y nunca se inserta
+   en el documento, que es lo que rompe en algunos visores.
+   ════════════════════════════════════════════════════════════ */
+const PNG = { W:800, H:940, ESCALA:2 };
+
+async function tipografiasListas(){
+  if (!document.fonts) return;
+  try{
+    await Promise.all([
+      document.fonts.load("600 36px Fraunces"),
+      document.fonts.load("italic 600 24px Fraunces"),
+      document.fonts.load("700 13px Archivo"),
+      document.fonts.load("600 15px Archivo"),
+      document.fonts.load("500 15px IBM Plex Mono")
+    ]);
+    await document.fonts.ready;
+  }catch(e){ /* si falla, se usan las de reserva */ }
+}
+
+function repartirLineas(ctx, texto, ancho){
+  const palabras = texto.split(" ");
+  const lineas = [];
+  let linea = "";
+  palabras.forEach(p => {
+    const prueba = linea ? linea + " " + p : p;
+    if (ctx.measureText(prueba).width > ancho && linea){
+      lineas.push(linea);
+      linea = p;
+    } else {
+      linea = prueba;
+    }
+  });
+  if (linea) lineas.push(linea);
+  return lineas;
+}
+
+async function generarPNG(){
+  await tipografiasListas();
+
+  const lienzo = document.createElement("canvas");
+  lienzo.width  = PNG.W * PNG.ESCALA;
+  lienzo.height = PNG.H * PNG.ESCALA;
+  const ctx = lienzo.getContext("2d");
+  if (!ctx) throw new Error("sin contexto 2d");
+  ctx.scale(PNG.ESCALA, PNG.ESCALA);
+
+  const W = PNG.W, H = PNG.H;
+  const CX = W / 2, CY = 445, R = 255;
+
+  ctx.fillStyle = "#171511";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "rgba(221,167,62,.32)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(20.5, 20.5, W - 41, H - 41);
+  ctx.strokeStyle = "rgba(242,239,230,.07)";
+  ctx.strokeRect(26.5, 26.5, W - 53, H - 53);
+
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "#DDA73E";
+  ctx.font = "700 13px Archivo, system-ui, sans-serif";
+  try{ ctx.letterSpacing = "3.4px"; }catch(e){}
+  ctx.fillText("AUTOEVALUACIÓN · 7 RASGOS", CX, 76);
+  try{ ctx.letterSpacing = "0px"; }catch(e){}
+
+  ctx.fillStyle = "#F2EFE6";
+  ctx.font = "600 38px Fraunces, Georgia, serif";
+  ctx.fillText("El mapa de mi cerebro autista", CX, 118);
+
+  // Brillo bajo el mapa
+  const brillo = ctx.createRadialGradient(CX, CY, 0, CX, CY, R * 1.15);
+  brillo.addColorStop(0,   "rgba(221,167,62,.15)");
+  brillo.addColorStop(0.7, "rgba(221,167,62,.035)");
+  brillo.addColorStop(1,   "rgba(221,167,62,0)");
+  ctx.fillStyle = brillo;
+  ctx.beginPath(); ctx.arc(CX, CY, R * 1.15, 0, Math.PI*2); ctx.fill();
+
+  // Retícula
+  ctx.strokeStyle = "rgba(242,239,230,.10)";
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    ctx.beginPath();
+    for (let i = 0; i < N; i++){
+      const [x,y] = punto(i, CX, CY, R*f);
+      i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  });
+  ctx.strokeStyle = "rgba(242,239,230,.08)";
+  for (let i = 0; i < N; i++){
+    const [x,y] = punto(i, CX, CY, R);
+    ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(x, y); ctx.stroke();
+  }
+
+  // Polígono de datos
+  const orden = ordenDescendente(puntuaciones);
+  const plano = perfilPlano(puntuaciones);
+  const destacados = plano ? [] : [orden[0].i, orden[1].i];
+
+  ctx.beginPath();
+  puntuaciones.forEach((p, i) => {
+    const [x,y] = punto(i, CX, CY, R * Math.max(p,0) / 100);
+    i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = "rgba(181,83,42,.32)";
+  ctx.fill();
+  ctx.strokeStyle = "#B5532A";
+  ctx.lineWidth = 3.5;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  puntuaciones.forEach((p, i) => {
+    const [x,y] = punto(i, CX, CY, R * Math.max(p,0) / 100);
+    const alto = destacados.includes(i);
+    if (alto){
+      ctx.beginPath();
+      ctx.arc(x, y, 15, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(221,167,62,.16)";
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(x, y, alto ? 7 : 5.5, 0, Math.PI*2);
+    ctx.fillStyle = alto ? "#DDA73E" : "#B5532A";
+    ctx.fill();
+    ctx.strokeStyle = "#171511";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  // Etiquetas con la puntuación debajo
+  for (let i = 0; i < N; i++){
+    const a = angulo(i);
+    const [x,y] = punto(i, CX, CY, R + 32);
+    const alto = destacados.includes(i);
+    let anclaje = "center";
+    if (Math.cos(a) >  0.35) anclaje = "left";
+    if (Math.cos(a) < -0.35) anclaje = "right";
+    ctx.textAlign = anclaje;
+
+    const desplazamiento = Math.sin(a) > 0.6 ? 12 : Math.sin(a) < -0.6 ? -6 : 0;
+    ctx.fillStyle = alto ? "#DDA73E" : "rgba(242,239,230,.66)";
+    ctx.font = (alto ? "700" : "600") + " 15px Archivo, system-ui, sans-serif";
+    ctx.fillText(EJES[i].corto, x, y + desplazamiento);
+
+    ctx.fillStyle = alto ? "rgba(221,167,62,.75)" : "rgba(242,239,230,.38)";
+    ctx.font = "500 14px 'IBM Plex Mono', ui-monospace, monospace";
+    ctx.fillText(String(puntuaciones[i]), x, y + desplazamiento + 20);
+  }
+
+  ctx.textAlign = "center";
+  let y = 788;
+
+  if (plano){
+    ctx.fillStyle = "#DDA73E";
+    ctx.font = "italic 600 27px Fraunces, Georgia, serif";
+    ctx.fillText("Perfil repartido", CX, y);
+    y += 34;
+    ctx.fillStyle = "rgba(242,239,230,.66)";
+    ctx.font = "500 15px Archivo, system-ui, sans-serif";
+    ctx.fillText("Los siete rasgos aparecen con una fuerza parecida", CX, y);
+  } else {
+    const par = PARES[clavePar(destacados[0], destacados[1])];
+    if (par){
+      ctx.fillStyle = "#DDA73E";
+      ctx.font = "italic 600 28px Fraunces, Georgia, serif";
+      repartirLineas(ctx, par.nombre, W - 150).forEach(linea => {
+        ctx.fillText(linea, CX, y);
+        y += 35;
+      });
+      y += 4;
+    }
+    ctx.fillStyle = "rgba(242,239,230,.66)";
+    ctx.font = "500 15px Archivo, system-ui, sans-serif";
+    ctx.fillText(EJES[destacados[0]].nombre + " · " + EJES[destacados[1]].nombre, CX, y);
+  }
+
+  // Pie: solo el eslogan
+  ctx.fillStyle = "rgba(242,239,230,.42)";
+  ctx.font = "italic 500 16px Fraunces, Georgia, serif";
+  ctx.fillText("Singular by design · Lo singular, en plural", CX, H - 52);
+
+  return await new Promise(res => lienzo.toBlob(res, "image/png"));
+}
+
+function nombreArchivo(){ return "mi-mapa-cerebro-autista.png"; }
+
+async function descargar(blob){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = nombreArchivo();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+$("boton-descargar").addEventListener("click", async () => {
+  const btn = $("boton-descargar");
+  btn.classList.add("ocupado");
+  try{
+    await descargar(await generarPNG());
+    evento("mapa_descargado");
+  }catch(e){
+    recado("No se ha podido generar la imagen. Prueba con una captura de pantalla.");
+  }finally{ btn.classList.remove("ocupado"); }
+});
+
+$("boton-compartir").addEventListener("click", async () => {
+  const btn = $("boton-compartir");
+  btn.classList.add("ocupado");
+  try{
+    const blob = await generarPNG();
+    const archivo = new File([blob], nombreArchivo(), { type:"image/png" });
+    const enlace = CONFIG.SITIO.replace(/#.*$/, "") + "#" + codificar(puntuaciones);
+    const MENSAJE = "Este es el mapa de mi cerebro autista. Haz el tuyo: " + enlace;
+
+    if (navigator.canShare && navigator.canShare({ files:[archivo] })){
+      await navigator.share({ files:[archivo], title:"El mapa de tu cerebro autista", text:MENSAJE });
+      evento("mapa_compartido");
+    } else {
+      await descargar(blob);
+      let copiado = false;
+      try{
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(MENSAJE);
+          copiado = true;
+        }
+      }catch(e){}
+      recado(copiado
+        ? "Mapa descargado y texto con el enlace copiado. Solo tienes que pegarlo."
+        : "Mapa descargado. Acompáñalo del enlace: " + enlace);
+    }
+  }catch(e){
+    // Cancelar el diálogo de compartir no es un error
+  }finally{ btn.classList.remove("ocupado"); }
+});
+
+/* ════════════════════════════════════════════════════════════
+   ARRANQUE
+   ════════════════════════════════════════════════════════════ */
+(function iniciar(){
+  $("boton-autoavance").setAttribute("aria-pressed", autoavance ? "true" : "false");
+  if (!autoavance) mostrarBotonSiguiente();
+
+  // ¿Vienen puntuaciones en el enlace? Entonces esto es el mapa de otra persona
+  const compartidas = decodificar(window.location.hash);
+  if (compartidas){
+    puntuaciones = compartidas;
+    pintarResultado(compartidas, null, true);
+    return;
+  }
+
+  // ¿Hay un mapa a medias en esta sesión?
+  const sesion = leerSesion();
+  if (sesion){
+    const contestadas = sesion.respuestas.flat().filter(v => v !== null).length;
+    if (contestadas > 0 && contestadas < TOTAL){
+      respuestas = sesion.respuestas;
+      indiceActual = Math.min(sesion.indiceActual || 0, TOTAL - 1);
+      $("texto-retomar").textContent =
+        "Tienes un mapa a medias de esta misma sesión, por la afirmación " + (indiceActual + 1) + " de " + TOTAL + ".";
+      $("retomar").classList.add("visible");
+    } else {
+      borrarSesion();
+    }
+  }
+})();
+</script>
+</body>
+</html>
